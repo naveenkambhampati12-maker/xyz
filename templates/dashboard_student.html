@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome, {{ student.first_name }}!</h2>
+<div class="card shadow p-3">
+  <p><b>Email:</b> {{ student.email }}</p>
+  <p><b>DOB:</b> {{ student.dob }}</p>
+  <p><b>Course:</b> {{ student.course }}</p>
+  <p><b>Year:</b> {{ student.year }}</p>
+  <p><b>Phone:</b> {{ student.phone }}</p>
+  <p><b>Address:</b> {{ student.address }}</p>
+</div>
+{% endblock %}

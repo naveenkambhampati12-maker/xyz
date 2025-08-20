@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="mb-4">📂 Import Students from CSV</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="csvfile" class="form-label">Upload CSV File</label>
+                <input type="file" class="form-control" id="csvfile" name="csvfile" accept=".csv" required>
+            </div>
+            <div class="form-check mb-3">
+                <input type="checkbox" class="form-check-input" id="create_login" name="create_login">
+                <label class="form-check-label" for="create_login">
+                    Also create login accounts for uploaded students (default password: <code>changeme123</code>)
+                </label>
+            </div>
+            <button type="submit" class="btn btn-primary">🚀 Import</button>
+            <a href="{{ url_for('students') }}" class="btn btn-secondary">Cancel</a>
+        </form>
+
+        <div class="mt-4">
+            <h5>📋 Expected CSV Format</h5>
+            <p>The first row should have these column names:</p>
+            <pre>first_name,last_name,email,dob,course,year,phone,address</pre>
+            <p>Example:</p>
+            <pre>
+John,Doe,john@example.com,2002-05-14,Computer Science,3,1234567890,123 Main St
+Jane,Smith,jane@example.com,2001-09-22,Mathematics,2,9876543210,456 Oak Ave
+            </pre>
+        </div>
+    </div>
+</div>
+{% endblock %}
